@@ -80,6 +80,32 @@ New skills must meet the same bar as these (project-agnostic, standalone, eviden
 See [CONTRIBUTING.md](CONTRIBUTING.md). Release cadence and how these stay current with Claude Code
 and Codex changes: [MAINTENANCE.md](MAINTENANCE.md).
 
+## Origin & credits
+
+This pack grew out of real friction using AI coding agents. Working with Claude Code without any
+skills, the same problems kept recurring: no dependable way to hand a session off to the next one,
+agents naming a bug's cause with confidence before actually diagnosing it, and changes made without
+tracing what else they might break. Each skill here started as a fix for one of those moments —
+developed iteratively with Claude, and refined through research into how others were approaching the
+same problems.
+
+It's a blend of original ideas and prior art from the engineering-discipline-skills space. With
+thanks to:
+
+- **[Matt Pocock's skills](https://github.com/mattpocock/skills)** — a public, MIT-licensed
+  collection of composable engineering skills (planning, TDD, debugging, handoff) that helped shape
+  the "small, standalone, discipline-encoding" approach.
+- **[Superpowers](https://github.com/obra/superpowers)** by Jesse Vincent — an agentic skills
+  framework whose emphasis on brainstorming-before-code and systematic debugging is kindred to the
+  habits here.
+- The **[Agent Skills](https://agentskills.io) open format**, which makes a single `SKILL.md`
+  portable across many agents.
+- **Claude** (Anthropic) — the co-author these skills were built with.
+
+Attribution is meant to be accurate and generous, not to claim endorsement; the wording and
+structure of these skills are original to this pack. Spot something that should be credited
+differently? Open an issue.
+
 ## License
 
 See [LICENSE](LICENSE).
