@@ -1,0 +1,187 @@
+{
+  "_meta": {
+    "purpose": "Machine-readable trigger/no-trigger eval set for the Universal Skills Pack. A future runner presents each prompt to a session with the pack installed and records whether the named skill fired.",
+    "threshold": 0.8,
+    "scoring": "Per skill, accuracy = (correct trigger decisions) / (total prompts). A prompt in 'trigger' is correct when the skill fires; a prompt in 'no_trigger' is correct when it does NOT fire. Below 0.8 -> rework the skill's description and re-run.",
+    "measured": false,
+    "unverified_note": "Scores are NOT YET MEASURED. Live measurement requires Node.js and a multi-session skill runner, neither present in the environment where this set was authored. Do not treat any number as measured until a runner produces it.",
+    "skill_count": 11,
+    "cases_per_skill": {"trigger": 5, "no_trigger": 5}
+  },
+  "adapt": {
+    "trigger": [
+      "I just installed this skills pack into my Django repo — adapt the skills to my project.",
+      "Configure the skills to point at our existing docs; our code map lives in `ARCHITECTURE.md` and our gotchas in `docs/pitfalls.md`.",
+      "Set up the skills for this monorepo so blast-radius and codebase-review know where our maps are.",
+      "We keep session notes in `notes/sessions/` and reviews in `reviews/` — wire the pack to those locations.",
+      "Adapt these skills to my project. I don't want you creating new folders, just map what already exists."
+    ],
+    "no_trigger": [
+      "Set up ESLint and Prettier for this repo.",
+      "Adapt this parser function so it also handles null inputs.",
+      "Configure our webpack build to split vendor chunks.",
+      "Install the npm dependencies and get the dev server running.",
+      "Map our Postgres schema into TypeScript types."
+    ]
+  },
+  "audit-this": {
+    "trigger": [
+      "Audit this. I'm not fully convinced the caching approach you just recommended holds up.",
+      "Are you sure about that root-cause conclusion? Give it another pass.",
+      "One more pass on your recommendation — what are you least confident about?",
+      "You said the migration is safe. Challenge that before I sign off.",
+      "Double-check the reasoning behind the plan you just gave me; flag anything unverified."
+    ],
+    "no_trigger": [
+      "Run a full security audit of the payments subsystem.",
+      "Explain again how the retry logic works.",
+      "Okay, go ahead and implement the change you proposed.",
+      "Audit our AWS bill and tell me where the spend is going.",
+      "Write the tests for the plan you just wrote."
+    ]
+  },
+  "blast-radius": {
+    "trigger": [
+      "I want to rename the shared `sessionKey` config value — what could this break?",
+      "Before I change the auth middleware to async, trace everything downstream of it.",
+      "We're about to alter the `orders` table schema. What's the blast radius across the services?",
+      "If I change the default timezone handling in the date util, what else is affected?",
+      "Planning to swap our JSON serializer for a faster one — what depends on the current output format?"
+    ],
+    "no_trigger": [
+      "Explain how the auth middleware works today.",
+      "Review the whole notifications subsystem for problems.",
+      "Checkout is throwing 500s in prod — why?",
+      "List the files I touched in this branch.",
+      "We planned the schema migration; imagine it failed in prod and reason backward."
+    ]
+  },
+  "codebase-review": {
+    "trigger": [
+      "Do a broad review of our payments module — how healthy is it overall?",
+      "Audit the checkout subsystem for correctness, security, and test coverage.",
+      "I inherited this notifications service. Assess its overall quality and where the risks are.",
+      "Give me a subsystem health report on the API gateway layer.",
+      "Review the whole authentication area and rank what needs attention."
+    ],
+    "no_trigger": [
+      "Review this diff I'm about to commit.",
+      "Explain how the caching layer decides what to evict.",
+      "This one endpoint returns stale data — figure out why.",
+      "I'm changing the logging format; what could break?",
+      "Are you sure about the conclusion you just gave?"
+    ]
+  },
+  "diagnose-first": {
+    "trigger": [
+      "The login button does nothing when clicked — no error, nothing in the console.",
+      "Our integration tests started failing after I rebased on main. Not sure why.",
+      "Users are reporting intermittent 500s on the checkout endpoint since this morning.",
+      "This function is returning `null` for inputs that should have a value. What's going on?",
+      "The CSV export produces an empty file now — it worked last week."
+    ],
+    "no_trigger": [
+      "Add a \"sign out\" button to the navbar.",
+      "Build a CSV export feature for the reports page.",
+      "Explain how the router matches incoming requests.",
+      "Review the auth module for overall quality.",
+      "Before I change the pricing logic, write the tests first."
+    ]
+  },
+  "explain": {
+    "trigger": [
+      "Walk me through what happens when a user clicks \"Submit\" on the signup form.",
+      "Explain how a request flows through our middleware stack from entry to response.",
+      "How does our caching layer actually decide what to store and evict?",
+      "I'm new here — walk me through how the job queue picks up and runs tasks.",
+      "What happens end to end when the webhook handler receives a payment event?"
+    ],
+    "no_trigger": [
+      "Review this code and tell me what's wrong with it.",
+      "This is broken — fix it.",
+      "Teach me distributed systems over the next few weeks.",
+      "Are you sure your explanation of the flow is correct?",
+      "Before I refactor this module, what could it break?"
+    ]
+  },
+  "grill-me": {
+    "trigger": [
+      "Grill me before we design this — I want to build multi-tenant billing and I know I've missed decisions.",
+      "I want to add real-time collaboration to the editor. Ask me what you need before proposing anything.",
+      "Help me lock down the requirements for the new permissions system before we write code.",
+      "We're planning a data-retention feature. Quiz me on the choices that matter first.",
+      "Before you draft a plan for the payments rewrite, interview me on the open decisions."
+    ],
+    "no_trigger": [
+      "What does the `calculateTax` function currently do?",
+      "The nightly job crashed — find out why.",
+      "Rename this variable from `tmp` to `buffer`.",
+      "Review the billing subsystem for weaknesses.",
+      "Walk me through how the current permissions check works."
+    ]
+  },
+  "handover": {
+    "trigger": [
+      "Let's wrap up for today — capture where we are for the next session.",
+      "I'm running low on context. Do a handover so someone can pick this up cleanly.",
+      "We're done with this chunk of work; write up the state and what's left.",
+      "Hand this off — verified state, remaining work, and the exact command to re-run the tests.",
+      "End of session. Update the status doc and give me a next-session prompt."
+    ],
+    "no_trigger": [
+      "Explain how our handover process is supposed to work.",
+      "Let's keep going — start the next feature.",
+      "What's the current stock market doing today?",
+      "Review the module we just changed for problems.",
+      "The build failed at the end — why?"
+    ]
+  },
+  "pre-mortem": {
+    "trigger": [
+      "We've planned the database migration. Run a pre-mortem before we implement it.",
+      "Imagine this rollout failed for a real user after passing CI — reason backward to how.",
+      "The plan looks good on paper. How could this actually fail in production?",
+      "Before we build this, assume it's failed six months from now. What went wrong?",
+      "Do a pre-mortem on the caching change we just designed."
+    ],
+    "no_trigger": [
+      "This migration already failed in staging — diagnose it.",
+      "If I change this shared config, what could it break?",
+      "Explain the steps in the migration plan again.",
+      "Review the migration scripts for correctness.",
+      "Are you sure this plan is the right approach?"
+    ]
+  },
+  "teach-me": {
+    "trigger": [
+      "Teach me Rust — I want to actually learn it properly over the next few weeks.",
+      "I want to learn how Kubernetes works from the ground up. Set up a course for me.",
+      "Teach me distributed consensus; build me a real learning path, not a one-off answer.",
+      "Help me learn async programming deeply — lessons, a glossary, the whole thing.",
+      "Start a learning workspace so I can master SQL query optimization step by step."
+    ],
+    "no_trigger": [
+      "Explain what this one async function does.",
+      "Walk me through how this file handles retries.",
+      "Review my Rust code for idiomatic issues.",
+      "Why does this goroutine deadlock?",
+      "Give me a quick one-line definition of a mutex."
+    ]
+  },
+  "test-first": {
+    "trigger": [
+      "Let's add multi-currency support to checkout. Test first, before any implementation.",
+      "I want to change the pricing engine to tiered rates — write the tests before the code.",
+      "Implement rate limiting on the API, TDD-style, with a plan I approve first.",
+      "Add idempotency keys to the payment handler; drive it with tests from the start.",
+      "We're building the new permissions check. Give me a test plan and a red test before coding."
+    ],
+    "no_trigger": [
+      "Fix this typo in the README.",
+      "Explain how our test runner discovers and executes specs.",
+      "This unit test is failing — figure out why.",
+      "Review the test suite for gaps and flakiness.",
+      "Bump the copyright year in the footer string."
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+name: validate
+
+# Enforces the porting standard on every push and pull request. The job runs the
+# exact same command a contributor runs locally: `bash scripts/validate.sh`.
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Run skills-pack validation
+        run: bash scripts/validate.sh
