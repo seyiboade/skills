@@ -24,8 +24,10 @@ unmapped (skills fall back to discovery, then to code alone).
 
 ## Workflow
 
-1. **Detect.** Report which agents are installed (`.claude/skills/`, `.agents/skills/`,
-   `~/.codex/skills/`) and which pack skills are present. State what you found; do not assume.
+1. **Detect.** Report which clients' skill directories exist — Claude Code (`.claude/skills/` in a
+   project, `~/.claude/skills/` for the user) and Codex (`.agents/skills/` in a project,
+   `~/.agents/skills/` for the user) — and which pack skills are present. State what you found; do
+   not assume.
 2. **Classify the project.** Infer fresh vs existing from repo contents and confirm with the user.
    A fresh/empty project needs no mapping — skip to step 6 and offer scaffolding only if asked.
 3. **Propose a mapping.** For each role, search the project for a real candidate (e.g. a
@@ -38,7 +40,8 @@ unmapped (skills fall back to discovery, then to code alone).
    accepted, create the single named file/dir the user approved — never a wider tree unasked.
 6. **Validate.** Confirm every mapped path exists and each installed `SKILL.md` parses
    (frontmatter `name` + `description`). Print a one-line fresh-session discovery hint per detected
-   agent (Claude: `/reload-skills` then invoke by name or trigger; Codex: `$<skill>`).
+   client (Claude: start a new session so skills are rediscovered, then invoke by name or trigger;
+   Codex: `$<skill>`).
 7. **Re-run / update.** On a later run, recompute checksums: report any skill whose file differs
    from the recorded checksum as user-modified and never overwrite it — surface the diff and let
    the user decide. Refresh the version line only after the user accepts.
@@ -51,7 +54,7 @@ unmapped (skills fall back to discovery, then to code alone).
 - hazards: docs/gotchas.md
 - current-state: STATUS.md
 # unmapped roles are simply omitted
-version: <pack VERSION at configure time>
+version: <the VERSION file at the pack root at configure time; omit this line if absent>
 checksums:
 - diagnose-first: <sha256 of its SKILL.md>
 ```

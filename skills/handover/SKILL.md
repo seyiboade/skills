@@ -11,8 +11,10 @@ Confirm before creating records when nothing material changed.
    role mapped, read that; else discover an existing status/state doc (`STATUS.md`, `NOTES.md`, or a
    docs equivalent); else proceed from code and Git alone. If the project maintains a doc index
    (mapped or discoverable), read it too — otherwise skip it.
-2. Run applicable target verification: focused tests, full required gate, packaging/clean-install,
-   real-runtime cases for changed user actions, and independent review for non-trivial work.
+2. Run applicable target verification: focused tests, the project's required gate (its mandatory
+   pre-merge suite — the CI command, lint+test script, or whatever the project designates; if none
+   is designated, the focused tests are the gate), packaging/clean-install, real-runtime cases for
+   changed user actions, and independent review for non-trivial work.
 3. Stop and triage a failed required gate. Only the owner may accept a known failure; record the
    exact failure, scope, and decision.
 4. Update the current-state doc only with verified current facts, pending work, limitations, dates,

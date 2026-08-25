@@ -11,7 +11,7 @@ description: Explains how a project's code or workflow actually works in plain E
 4. Explain why the path is built that way and which failure or invariant it addresses.
 5. Distinguish pure/local behavior from external service, runtime, device, UI, persistence, or human
    boundaries and where automated proof stops.
-6. State one unsupported or unverified boundary.
+6. State the unverified boundaries — at least one, or explicitly say there are none.
 7. Add a compact flow only when branching materially helps or the user asks.
 
 Do not turn the walkthrough into a review or invent domain/product semantics.

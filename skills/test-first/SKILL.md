@@ -28,7 +28,8 @@ Create a `## Test Plan` table before product code:
 4. Implement the minimum behavior, rerun to GREEN, then refactor safely.
 
 For external/runtime orchestration, extract a pure seam only when it improves the design; do not
-build a fake model that merely mirrors the implementation. Define the real disposable case before
+build a fake model that merely mirrors the implementation. Define the one-off real-runtime check (a
+manual, throwaway verification in the actual runtime/service/device, not a retained test) before
 code and execute it after automation is green.
 
 ## Hand-off

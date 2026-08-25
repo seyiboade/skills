@@ -17,7 +17,7 @@ For three to five realistic failures, record:
 - **Missed assumption:** why the plan allowed it.
 - **Prevent or detect now:** boundary, test, runtime case, operational check, or message.
 - **Decision:** `PREVENT-NOW` or `ACCEPT-RISK`; only the owner accepts risk.
-- **Broken signal:** exact faulty value/state that Expected rejects.
+- **Broken signal:** exact faulty value/state that the check's expected outcome rejects.
 
 Consider applicable wrong-scope/authority, stale identity/state, re-entry/concurrency, partial
 write, retry/idempotency, cache invalidation, compatibility/migration, security/disclosure,
@@ -26,5 +26,6 @@ shared-workspace, rollback, and lower-layer-proof gaps. For a fuller catalogue, 
 that doc; else search the project for an equivalent gotchas/pitfalls doc; else the checklist above is
 self-sufficient. Never require a file to exist.
 
-Insert the results as `## Pre-mortem` in the plan and add new detectors to the test matrix. This
-thought exercise supplements tests; it never replaces them.
+Insert the results as `## Pre-mortem` in the plan and add new detectors to the test matrix if a
+test-first plan exists; otherwise list them as standalone checks. This thought exercise supplements
+tests; it never replaces them.
