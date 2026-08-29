@@ -29,3 +29,7 @@ self-sufficient. Never require a file to exist.
 Insert the results as `## Pre-mortem` in the plan and add new detectors to the test matrix if a
 test-first plan exists; otherwise list them as standalone checks. This thought exercise supplements
 tests; it never replaces them.
+
+Do not list failure modes that are obviously impossible just to fill the section, and do not settle
+for "can't think of three." If you cannot find three plausible failures, read the code and plan
+longer and try again: a pre-mortem only helps when you are genuinely trying to break your own design.

@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for improving the pack. Every skill here is **project-agnostic** — it works in any
+Thanks for improving the pack. Every skill here is **project-agnostic**: it works in any
 codebase without assuming a particular structure. New or changed skills must hold that line and
 pass CI.
 
@@ -19,15 +19,15 @@ A skill is one folder under `skills/<name>/` containing exactly one file, `SKILL
    setup/action/expected/broken-signal checks. These are the point.
 5. **Frontmatter.** `name` matches the folder; `description` (third person, ≤500 chars) states both
    what the skill does and when it should trigger, in language that generalizes across projects.
-6. **`SKILL.md` only** — no companion files in the skill folder.
-7. **Tight body** — numbered steps, closing with the skill's guardrail ("Do not …").
+6. **`SKILL.md` only**: no companion files in the skill folder.
+7. **Tight body**: numbered steps, closing with the skill's guardrail ("Do not …").
 
 ## Before opening a PR
 
-Run the validator locally — it is the same command CI runs:
+Run the validator locally; it is the same command CI runs:
 
 ```bash
-sh scripts/validate.sh
+bash scripts/validate.sh
 ```
 
 All gates must pass. If you add a skill, also add its row to the README skills table and a

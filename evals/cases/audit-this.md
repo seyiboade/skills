@@ -1,6 +1,6 @@
 # Eval cases: `audit-this`
 
-Reassesses a recent proposal or conclusion without editing it — challenges load-bearing claims, labels confidence, lists what's unverified.
+Reassesses a recent proposal or conclusion without editing it: challenges load-bearing claims, labels confidence, lists what's unverified.
 Discriminates "re-examine what you just told me" from requests to explain, implement, or run a broad new subsystem audit.
 
 ## should-trigger
@@ -9,7 +9,7 @@ Discriminates "re-examine what you just told me" from requests to explain, imple
 |---|--------|
 | 1 | Audit this. I'm not fully convinced the caching approach you just recommended holds up. |
 | 2 | Are you sure about that root-cause conclusion? Give it another pass. |
-| 3 | One more pass on your recommendation — what are you least confident about? |
+| 3 | One more pass on your recommendation: what are you least confident about? |
 | 4 | You said the migration is safe. Challenge that before I sign off. |
 | 5 | Double-check the reasoning behind the plan you just gave me; flag anything unverified. |
 

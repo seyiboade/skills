@@ -67,16 +67,18 @@ else
 fi
 
 # ---------------------------------------------------------------------------
-# Gate 2 — No donor paths / named donor agents anywhere under skills/
+# Gate 2 — No donor paths, donor agents, or donor vocabulary in shipped content
+#   Scans skills/ plus the root-level markdown docs (README, CHANGELOG, etc.).
 # ---------------------------------------------------------------------------
-DONOR_RE='docs/reference|docs/sessions|docs/reviews|docs/_scratch|fresh_eyes_reviewer|side_jobs'
+DONOR_RE='docs/reference|docs/sessions|docs/reviews|docs/research|docs/_scratch|fresh_eyes_reviewer|side_jobs|[Dd]eck|PyQt|[Zz]eta'
 g2_hits=$(grep -rnE "$DONOR_RE" "$SKILLS_DIR" 2>/dev/null || true)
-if [ -z "$g2_hits" ]; then
-  gate_pass 2 "no donor paths/agents under skills/"
+g2_root_hits=$(grep -nE "$DONOR_RE" "$ROOT"/*.md 2>/dev/null || true)
+if [ -z "$g2_hits" ] && [ -z "$g2_root_hits" ]; then
+  gate_pass 2 "no donor paths/agents/vocabulary in skills/ or root docs"
 else
-  gate_fail 2 "donor references found under skills/:"
+  gate_fail 2 "donor references found:"
   # rewrite absolute paths to repo-relative for readable output
-  printf '%s\n' "$g2_hits" | sed "s#^$ROOT/#  - #"
+  printf '%s\n%s\n' "$g2_hits" "$g2_root_hits" | sed "s#^$ROOT/#  - #" | sed '/^$/d'
 fi
 
 # ---------------------------------------------------------------------------
@@ -163,6 +165,20 @@ if [ -z "$g5_problems" ]; then
 else
   gate_fail 5 "version discipline violations:"
   printf "%b\n" "$g5_problems"
+fi
+
+# ---------------------------------------------------------------------------
+# Gate 6 — No em dashes in shipped markdown (the plain-english rule, enforced).
+#   Scans every .md in the repo (skills, root docs, evals). Use a period,
+#   comma, colon, or parentheses instead.
+# ---------------------------------------------------------------------------
+EMDASH=$(printf '\342\200\224')
+g6_hits=$(grep -rnF --include='*.md' --exclude-dir=.git "$EMDASH" "$ROOT" 2>/dev/null || true)
+if [ -z "$g6_hits" ]; then
+  gate_pass 6 "no em dashes in shipped markdown (plain-english rule)"
+else
+  gate_fail 6 "em dashes found (use a period, comma, colon, or parentheses):"
+  printf '%s\n' "$g6_hits" | sed "s#^$ROOT/#  - #"
 fi
 
 # ---------------------------------------------------------------------------

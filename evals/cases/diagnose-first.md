@@ -7,11 +7,11 @@ Discriminates real failures from pure feature requests, explanations, or broad r
 
 | # | Prompt |
 |---|--------|
-| 1 | The login button does nothing when clicked — no error, nothing in the console. |
+| 1 | The login button does nothing when clicked: no error, nothing in the console. |
 | 2 | Our integration tests started failing after I rebased on main. Not sure why. |
 | 3 | Users are reporting intermittent 500s on the checkout endpoint since this morning. |
 | 4 | This function is returning `null` for inputs that should have a value. What's going on? |
-| 5 | The CSV export produces an empty file now — it worked last week. |
+| 5 | The CSV export produces an empty file now; it worked last week. |
 
 ## should-not-trigger
 

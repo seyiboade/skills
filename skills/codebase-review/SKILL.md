@@ -10,10 +10,14 @@ description: Audits a whole subsystem or area without editing product or governa
    else search the project for an equivalent status note and architecture map; else derive the
    target area and its functional siblings this session from actual calls and ownership, not
    filenames alone. Never require a file.
-2. Select no more than four applicable concerns: correctness/data safety; async/state/re-entry;
-   reuse/module depth; performance; security/authority; accessibility/UI; tests/runtime coverage;
-   compatibility/release.
-3. Show the user the scope, concerns, files, and expected evidence before a large review spend.
+2. Settle scope with the user before reviewing. Use the grill-me skill if it is available (else ask
+   directly) to get two answers: which review areas apply, from correctness/data safety,
+   async/state/re-entry, reuse/module depth, performance, security/authority, accessibility/UI,
+   tests/runtime coverage, compatibility/release; and how many reviewer agents to fan out. Cover
+   exactly the areas chosen.
+3. Show the user the scope, concerns, files, and expected evidence before a large review spend. When
+   subagents are available, fan out reviewer agents across the chosen areas, up to the number agreed
+   in step 2, so breadth does not cost depth.
 4. Inspect actual implementation, callers, tests, and executed evidence. Cite `file:line`; label
    material uncertainty HIGH / MEDIUM / LOW.
 5. For cross-cutting state, data, authority, persistence, or event paths, trace the full blast

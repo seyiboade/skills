@@ -27,7 +27,8 @@ Create a `## Test Plan` table before product code:
 3. Require the predicted failure for the predicted reason.
 4. Implement the minimum behavior, rerun to GREEN, then refactor safely.
 
-For external/runtime orchestration, extract a pure seam only when it improves the design; do not
+For external/runtime orchestration, extract a pure seam (a boundary you can test without the real
+runtime) only when it improves the design; do not
 build a fake model that merely mirrors the implementation. Define the one-off real-runtime check (a
 manual, throwaway verification in the actual runtime/service/device, not a retained test) before
 code and execute it after automation is green.
@@ -35,7 +36,7 @@ code and execute it after automation is green.
 ## Hand-off
 
 If a pre-mortem skill is available, run it and fold its failure-mode detectors into the plan;
-otherwise cover its intent briefly inline — name the plan's likely failure modes. If a blast-radius
+otherwise cover its intent briefly inline: name the plan's likely failure modes. If a blast-radius
 skill is available, run it for cross-cutting state, data, async, authority, persistence,
 public-contract, or release paths; otherwise note the cross-cutting consequences inline. Obtain plan
 approval before non-trivial product code. Independent review is additional proof.
